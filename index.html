@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGUYEN VO HUY // YoRHa Portfolio System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="on-title-screen">
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       GAME TITLE SCREEN — Authentic NieR: Automata Waiting Screen & Main Menu
+       ====================================================================== -->
+  <div id="intro-screen" class="intro-overlay" role="dialog" aria-modal="true" aria-label="NieR: Automata Style Title Screen">
+    <div class="title-bg-photo" aria-hidden="true"></div>
+    <canvas id="intro-particles"></canvas>
+    <div class="intro-vignette" aria-hidden="true"></div>
+
+    <!-- Sweeping Botanical Vine Filigree Corners (Left & Right) -->
+    <svg class="title-vine title-vine-left" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+      <path d="M-20,390 C45,320 22,200 68,125 C105,64 178,44 218,52 C175,60 118,86 88,144 C56,204 66,304 18,378 Z" fill="#C9C1AA" fill-opacity="0.72" />
+      <path d="M12,415 C78,365 112,265 178,238 C226,218 282,232 325,264 C272,246 218,242 178,266 C128,296 104,378 38,420 Z" fill="#C9C1AA" fill-opacity="0.65" />
+      <path d="M108,358 C128,318 168,296 212,292 C192,318 166,342 128,360 Z" fill="#D4CCB7" fill-opacity="0.78" />
+      <path d="M62,258 C78,215 116,184 152,175 C132,208 102,238 72,262 Z" fill="#D4CCB7" fill-opacity="0.66" />
+      <path d="M192,374 C230,336 286,326 346,348 C295,346 248,356 210,388 Z" fill="#C9C1AA" fill-opacity="0.58" />
+      <path d="M16,280 C30,180 86,104 166,80" stroke="#DDD6C2" stroke-width="2" stroke-opacity="0.58" />
+      <path d="M52,402 C110,338 158,288 260,268" stroke="#DDD6C2" stroke-width="1.6" stroke-opacity="0.5" />
+    </svg>
+
+    <svg class="title-vine title-vine-right" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+      <path d="M-20,390 C45,320 22,200 68,125 C105,64 178,44 218,52 C175,60 118,86 88,144 C56,204 66,304 18,378 Z" fill="#C9C1AA" fill-opacity="0.72" />
+      <path d="M12,415 C78,365 112,265 178,238 C226,218 282,232 325,264 C272,246 218,242 178,266 C128,296 104,378 38,420 Z" fill="#C9C1AA" fill-opacity="0.65" />
+      <path d="M108,358 C128,318 168,296 212,292 C192,318 166,342 128,360 Z" fill="#D4CCB7" fill-opacity="0.78" />
+      <path d="M62,258 C78,215 116,184 152,175 C132,208 102,238 72,262 Z" fill="#D4CCB7" fill-opacity="0.66" />
+      <path d="M192,374 C230,336 286,326 346,348 C295,346 248,356 210,388 Z" fill="#C9C1AA" fill-opacity="0.58" />
+      <path d="M16,280 C30,180 86,104 166,80" stroke="#DDD6C2" stroke-width="2" stroke-opacity="0.58" />
+      <path d="M52,402 C110,338 158,288 260,268" stroke="#DDD6C2" stroke-width="1.6" stroke-opacity="0.5" />
+    </svg>
+
+    <!-- Title Screen Top-Right Live Clock & BGM Toggle -->
+    <div class="title-top-hud">
+      <button type="button" id="title-bgm-btn" class="title-bgm-btn" title="Bật / Tắt nhạc nền NieR">♪ BGM: AUTO</button>
+      <span id="title-date">2026.12.01 // TUE</span>
+      <span id="title-time">00:00:00</span>
+    </div>
+
+    <!-- Centered Logo & Two-Stage Menu -->
+    <div class="title-center-stage">
+      <div class="nier-logo-wrap">
+        <div class="nier-logo-sub">YoRHa PERSONAL ARCHIVE // FOREIGN TRADE UNIVERSITY</div>
+        <h1 class="nier-logo-wordmark">
+          <span>Huy</span><span class="nier-logo-colon">:</span><span class="nier-logo-cutout">Portfolio</span>
+        </h1>
+        <div class="nier-logo-hairline" aria-hidden="true"></div>
+      </div>
+
+      <!-- STAGE 1: PRESS ANY KEY -->
+      <div class="title-press-stage" id="title-press-stage">
+        <button id="intro-continue-btn" class="press-any-key" type="button">
+          PRESS ANY KEY
+        </button>
+        <div class="nier-ornament-bar" aria-hidden="true"></div>
+        <div class="intro-hint">NHẤN PHÍM BẤT KỲ HOẶC CLICK ĐỂ MỞ MENU</div>
+      </div>
+
+      <!-- STAGE 2: VERTICAL GAME MENU (EXACTLY LIKE NieR: Automata SCREENSHOT!) -->
+      <nav class="title-menu-stage" id="title-menu-stage" aria-label="Game Title Main Menu">
+        <ul class="title-menu-list" id="title-menu-list">
+          <li>
+            <button type="button" class="title-menu-btn selected" data-enter-scene="profile">
+              Tiếp tục <span class="menu-en-sub">Profile</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="title-menu-btn" data-enter-scene="license">
+              Giấy phép <span class="menu-en-sub">ID License</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="title-menu-btn" data-enter-scene="archive">
+              Hồ sơ dữ liệu <span class="menu-en-sub">Archive</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="title-menu-btn" data-enter-scene="jpc">
+              Hành trình JPC <span class="menu-en-sub">2024–2025</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="title-menu-btn" data-enter-scene="soundtrack">
+              Âm thanh &amp; Nhạc nền <span class="menu-en-sub">46 OST</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="title-menu-btn" data-enter-scene="arcade">
+              Trò chơi giải trí <span class="menu-en-sub">Arcade &amp; CS2</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="title-menu-btn" data-enter-scene="messages">
+              Lời nhắn &amp; Trích dẫn <span class="menu-en-sub">Ending [E]</span>
+            </button>
+          </li>
+        </ul>
+        <div class="title-menu-controls-hint">[ ↑ / ↓ ] CHỌN MỤC &nbsp;•&nbsp; [ ENTER / CLICK ] VÀO CHƯƠNG</div>
+      </nav>
+    </div>
+
+    <!-- Bottom-Left Brushed-Ink Info Bars -->
+    <div class="title-corner-badges" aria-hidden="true">
+      <div class="title-corner-vertical">INFO</div>
+      <div class="title-corner-stack">
+        <div class="title-ink-bar">NGUYEN VO HUY // FTU INT'L ECONOMICS</div>
+        <div class="title-ink-bar">HUYNGUYENVO1411@GMAIL.COM • 0963123561</div>
+      </div>
+    </div>
+
+    <!-- Bottom-Center Copyright Line -->
+    <div class="title-copyright">
+      © 2024–2026 NGUYEN VO HUY &nbsp;•&nbsp; PORTFOLIO SYSTEM &nbsp;•&nbsp; INSPIRED BY NieR:Automata
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       IN-GAME INTERFACE SHELL (DIVIDED GAME SCREENS)
+       ====================================================================== -->
+  <div class="game-shell">
+    <!-- TOP YoRHa SYSTEM MENU HEADER & LIVE DATE / CLOCK / SESSION TIMER -->
+    <header class="yorha-header">
+      <div class="yorha-stripe" aria-hidden="true"></div>
+      <div class="header-inner">
+        <button type="button" id="return-title-btn" class="nav-item nav-title-return" title="Return to Game Title Screen (ESC)">
+          <span class="nav-sq"></span>◀ Title
+        </button>
+
+        <nav class="yorha-nav" aria-label="In-Game Sector Navigation">
+          <button type="button" class="nav-item active" data-scene="profile"><span class="nav-sq"></span>Profile</button>
+          <button type="button" class="nav-item" data-scene="license"><span class="nav-sq"></span>Giấy phép</button>
+          <button type="button" class="nav-item" data-scene="archive"><span class="nav-sq"></span>Archive</button>
+          <button type="button" class="nav-item" data-scene="jpc"><span class="nav-sq"></span>JPC 24-25</button>
+          <button type="button" class="nav-item" data-scene="soundtrack"><span class="nav-sq"></span>OST (46)</button>
+          <button type="button" class="nav-item" data-scene="arcade"><span class="nav-sq"></span>Arcade</button>
+          <button type="button" class="nav-item" data-scene="messages"><span class="nav-sq"></span>Quotes</button>
+        </nav>
+
+        <div class="hud-clock-box" id="open-timer-modal" title="Click to open Stopwatch / Focus Timer">
+          <div class="hud-clock-col">
+            <span class="hud-clock-date" id="hud-date">2026.12.01 // TUE</span>
+            <span class="hud-clock-time" id="hud-time">00:00:00</span>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-clock-col">
+            <span class="hud-timer-label">SESSION TIMER</span>
+            <span class="hud-clock-time" id="hud-session">00:00:00</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <!-- ====================================================================
+           SCENE 01: PROFILE & INTRODUCTION
+           ==================================================================== -->
+      <section id="profile" class="yorha-section game-scene active">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-code">SECTOR 01 // UNIT INTRODUCTION</div>
+          <h2 class="section-title">SYSTEM PROFILE</h2>
+          <div class="section-rule">
+            <span class="rule-line"></span>
+            <span class="rule-dots">▪ ◆ ▪</span>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="yorha-panel hero-intro-card">
+            <div class="yorha-panel-header">
+              <span>UNIT DATA :: NGUYEN_VO_HUY</span>
+              <span>STATUS: ACTIVE</span>
+            </div>
+            <div class="yorha-panel-body">
+              <div class="hero-greeting">// TRANSMISSION RECEIVED FROM DONG DA, HA NOI</div>
+              <h1 class="hero-name">NGUYEN VO HUY</h1>
+
+              <div class="hero-role-tags">
+                <span class="yorha-tag dark">INTERNATIONAL ECONOMICS • FTU</span>
+                <span class="yorha-tag">TEACHING ASSISTANT</span>
+                <span class="yorha-tag">IELTS 7.5</span>
+                <span class="yorha-tag">JPC MEMBER</span>
+              </div>
+
+              <p class="hero-lead">
+                "My name is Huy, an International Economics student with a strong interest in global trade, business, and economic development."
+              </p>
+
+              <p class="hero-subbio">
+                Alongside my studies at Foreign Trade University (FTU), I have over 3 years of experience as an English Teaching Assistant and private tutor — teaching language skills, literature, and linguistics in language courses and private sessions. A graduate of Phan Boi Chau High School for Gifted Students (English Major, GPA 9.4/10), I love bridging communication, analytical thinking, and global commerce.
+              </p>
+
+              <div class="hero-actions">
+                <button type="button" class="yorha-btn primary" data-open-scene="license">Inspect ID License</button>
+                <button type="button" class="yorha-btn" data-open-scene="soundtrack">Listen to NieR OST</button>
+                <button type="button" class="yorha-btn" data-open-scene="arcade">Play Mini-Games</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unit Status Readout -->
+          <div class="yorha-panel">
+            <div class="yorha-panel-header">
+              <span>POD 042 // VITALS &amp; SPECS</span>
+              <span>LV. 20</span>
+            </div>
+            <div class="yorha-panel-body status-unit-body">
+              <div class="unit-avatar-row">
+                <div class="unit-avatar-frame">
+                  <img src="assets/avatar.jpg" alt="Portrait of Nguyen Vo Huy" />
+                </div>
+                <div>
+                  <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-red); letter-spacing: 0.14em;">DESIGNATION</div>
+                  <div style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 700;">ECON-UNIT // HUY</div>
+                  <div style="font-size: 0.84rem; color: var(--ink-secondary); margin-top: 2px;">Foreign Trade University (FTU)</div>
+                </div>
+              </div>
+
+              <div class="unit-metrics">
+                <div class="metric-box">
+                  <div class="metric-label">HS GPA</div>
+                  <div class="metric-value">9.4 / 10</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">IELTS SCORE</div>
+                  <div class="metric-value">7.5 BAND</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">TEACHING EXP</div>
+                  <div class="metric-value">3+ YEARS</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">MOS 2016</div>
+                  <div class="metric-value">CERTIFIED</div>
+                </div>
+              </div>
+
+              <div class="stat-bars">
+                <div class="stat-bar-item">
+                  <div class="stat-bar-head"><span>GLOBAL TRADE &amp; ECONOMICS</span><span>94%</span></div>
+                  <div class="stat-track"><div class="stat-fill" style="width: 94%;"></div></div>
+                </div>
+                <div class="stat-bar-item">
+                  <div class="stat-bar-head"><span>ENGLISH &amp; LINGUISTICS</span><span>96%</span></div>
+                  <div class="stat-track"><div class="stat-fill" style="width: 96%;"></div></div>
+                </div>
+                <div class="stat-bar-item">
+                  <div class="stat-bar-head"><span>CLASS MANAGEMENT &amp; TEAMWORK</span><span>90%</span></div>
+                  <div class="stat-track"><div class="stat-fill" style="width: 90%;"></div></div>
+                </div>
+                <div class="stat-bar-item">
+                  <div class="stat-bar-head"><span>WORD / EXCEL / POWERPOINT</span><span>92%</span></div>
+                  <div class="stat-track"><div class="stat-fill" style="width: 92%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 02: PERSONAL INFORMATION ID LICENSE CARD
+         ==================================================================== -->
+    <section id="license" class="yorha-section game-scene">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-code">SECTOR 02 // IDENTITY VERIFICATION</div>
+          <h2 class="section-title">PERSONAL ID LICENSE</h2>
+          <div class="section-rule">
+            <span class="rule-line"></span>
+            <span class="rule-dots">▪ ◆ ▪</span>
+          </div>
+        </div>
+
+        <div class="license-layout">
+          <!-- Interactive Flippable ID Card Matching Uploaded Reference -->
+          <div class="id-card-stage" id="id-card-stage" data-theme="pastel">
+            <div class="id-card-flipper" id="id-card-flipper" title="Click card to flip for full contact dossier">
+              <!-- FRONT FACE -->
+              <div class="id-card-face id-card-front">
+                <div class="id-card-inner">
+                  <div class="id-card-top">
+                    <!-- Soft Cloud Silhouette SVG -->
+                    <svg class="id-card-clouds" viewBox="0 0 500 60" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M0,60 L0,42 Q35,18 75,38 Q120,8 175,34 Q225,14 275,36 Q335,6 390,32 Q445,12 500,36 L500,60 Z" fill="#FFFFFF" />
+                    </svg>
+
+                    <div class="id-card-title">ID CARD</div>
+
+                    <div class="id-card-body">
+                      <div class="id-photo-scallop">
+                        <img src="assets/avatar.jpg" alt="Nguyen Vo Huy ID Photo" />
+                        <span class="id-photo-badge">FTU • OPEN</span>
+                      </div>
+
+                      <div class="id-stats-col">
+                        <div class="id-stat-line">NAME: NGUYEN VO HUY</div>
+                        <div class="id-stat-line">CLASS: INT'L ECONOMICS</div>
+                        <div class="id-stat-line">LEVEL: 20 // FTU</div>
+                        <div class="id-stat-line">SKILL: TRADE &amp; ENGLISH</div>
+                        <div class="id-hearts-row" aria-label="5 out of 5 rating">
+                          <span class="id-heart">♥</span>
+                          <span class="id-heart">♥</span>
+                          <span class="id-heart">♥</span>
+                          <span class="id-heart">♥</span>
+                          <span class="id-heart">♥</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="id-card-bottom">
+                    <!-- 3 Custom Icons Matching Reference Card (Glasses, Laptop, Pencil) -->
+                    <div class="id-icons-strip" aria-label="Personal signature items">
+                      <!-- Glasses -->
+                      <div class="id-mini-icon" title="Scholar &amp; Reader">
+                        <svg viewBox="0 0 48 32" width="34" height="24" fill="none" stroke="#3674B5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="8" width="16" height="13" rx="6" fill="#D4ECFA" />
+                          <rect x="29" y="8" width="16" height="13" rx="6" fill="#D4ECFA" />
+                          <path d="M19 14 Q24 10 29 14" />
+                        </svg>
+                      </div>
+                      <!-- Laptop -->
+                      <div class="id-mini-icon" title="Economics &amp; MOS Office Suite">
+                        <svg viewBox="0 0 48 40" width="32" height="28" fill="none" stroke="#3674B5" stroke-width="2.4" stroke-linejoin="round">
+                          <rect x="10" y="6" width="28" height="19" rx="2.5" fill="#F8BD98" />
+                          <rect x="14" y="10" width="20" height="11" rx="1" fill="#FFF7EE" />
+                          <polygon points="5,27 43,27 38,34 10,34" fill="#A6D6F2" />
+                        </svg>
+                      </div>
+                      <!-- Pencil -->
+                      <div class="id-mini-icon" title="Teaching Assistant &amp; Writer">
+                        <svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="#3674B5" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M9 11 L27 29 L33 33 L29 27 L11 9 Z" fill="#F8BD98" />
+                          <path d="M8 10 L11 7 L14 10 L11 13 Z" fill="#E88D8D" />
+                        </svg>
+                      </div>
+                    </div>
+
+                    <div class="id-barcode-wrap">
+                      <div class="barcode-bars" aria-hidden="true"></div>
+                      <div class="barcode-num">0963123561</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BACK FACE -->
+              <div class="id-card-face id-card-back">
+                <div class="id-card-inner">
+                  <div class="id-back-content">
+                    <div class="id-back-header">
+                      <span>YoRHa // PERSONAL LICENSE BACK</span>
+                      <span>CODE: 1411</span>
+                    </div>
+
+                    <div class="id-back-grid">
+                      <div class="id-back-field">
+                        <span>FULL NAME</span>
+                        NGUYEN VO HUY
+                      </div>
+                      <div class="id-back-field">
+                        <span>UNIVERSITY</span>
+                        Foreign Trade University
+                      </div>
+                      <div class="id-back-field">
+                        <span>PHONE</span>
+                        0963123561
+                      </div>
+                      <div class="id-back-field">
+                        <span>LOCATION</span>
+                        Dong Da District, Ha Noi
+                      </div>
+                      <div class="id-back-field" style="grid-column: span 2;">
+                        <span>EMAIL ADDRESS</span>
+                        huynguyenvo1411@gmail.com
+                      </div>
+                      <div class="id-back-field">
+                        <span>CERTIFICATES</span>
+                        IELTS 7.5 • MOS 2016
+                      </div>
+                      <div class="id-back-field">
+                        <span>AFFILIATION</span>
+                        JPC (FTU) • PDC Logistics
+                      </div>
+                    </div>
+
+                    <div class="id-back-footer">
+                      <span>ISSUED: 2024–2026</span>
+                      <span>CLICK CARD TO FLIP FRONT ↻</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="id-card-controls">
+              <button class="yorha-btn small" id="toggle-card-theme" type="button">Switch Theme: Pastel / YoRHa</button>
+              <button class="yorha-btn small primary" id="flip-card-btn" type="button">Flip License Card ↻</button>
+            </div>
+          </div>
+
+          <!-- Personal Information Dossier Panel -->
+          <div class="yorha-panel">
+            <div class="yorha-panel-header">
+              <span>PERSONAL INFORMATION // DIRECT CHANNELS</span>
+              <span>VERIFIED</span>
+            </div>
+            <div class="yorha-panel-body">
+              <div class="contact-list">
+                <div class="contact-row">
+                  <div>
+                    <div class="contact-key">FULL NAME</div>
+                    <div class="contact-val">Nguyen Vo Huy</div>
+                  </div>
+                  <span class="yorha-tag">UNIT 1411</span>
+                </div>
+
+                <div class="contact-row">
+                  <div>
+                    <div class="contact-key">ACADEMIC MAJOR</div>
+                    <div class="contact-val">International Economics — Foreign Trade University (FTU)</div>
+                  </div>
+                </div>
+
+                <div class="contact-row">
+                  <div>
+                    <div class="contact-key">TELEPHONE</div>
+                    <div class="contact-val">0963123561</div>
+                  </div>
+                  <button class="yorha-btn small copy-btn" data-copy="0963123561" type="button">Copy</button>
+                </div>
+
+                <div class="contact-row">
+                  <div>
+                    <div class="contact-key">ELECTRONIC MAIL</div>
+                    <div class="contact-val">huynguyenvo1411@gmail.com</div>
+                  </div>
+                  <button class="yorha-btn small copy-btn" data-copy="huynguyenvo1411@gmail.com" type="button">Copy</button>
+                </div>
+
+                <div class="contact-row">
+                  <div>
+                    <div class="contact-key">BASE LOCATION</div>
+                    <div class="contact-val">Dong Da District, Hà Nội, Vietnam</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 03: EDUCATION, EXPERIENCE, SKILLS & EXTRACURRICULARS ARCHIVE
+         ==================================================================== -->
+    <section id="archive" class="yorha-section game-scene">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-code">SECTOR 03 // INTEL &amp; SERVICE RECORD</div>
+          <h2 class="section-title">CURRICULUM ARCHIVE</h2>
+          <div class="section-rule">
+            <span class="rule-line"></span>
+            <span class="rule-dots">▪ ◆ ▪</span>
+          </div>
+        </div>
+
+        <div class="archive-grid">
+          <div class="archive-menu" role="tablist" aria-label="Portfolio Archive Categories">
+            <button class="archive-tab active" data-archive="edu" role="tab" aria-selected="true">
+              <span>Education</span>
+              <span class="tab-index">01</span>
+            </button>
+            <button class="archive-tab" data-archive="exp" role="tab" aria-selected="false">
+              <span>Teaching Experience</span>
+              <span class="tab-index">02</span>
+            </button>
+            <button class="archive-tab" data-archive="certs" role="tab" aria-selected="false">
+              <span>Awards &amp; Certificates</span>
+              <span class="tab-index">03</span>
+            </button>
+            <button class="archive-tab" data-archive="skills" role="tab" aria-selected="false">
+              <span>Plug-in Chips (Skills)</span>
+              <span class="tab-index">04</span>
+            </button>
+            <button class="archive-tab" data-archive="extra" role="tab" aria-selected="false">
+              <span>Extracurriculars</span>
+              <span class="tab-index">05</span>
+            </button>
+          </div>
+
+          <div class="yorha-panel archive-content-panel">
+            <div class="yorha-panel-header">
+              <span id="archive-panel-title">INTEL FILE // EDUCATION</span>
+              <span>CLEARANCE: PUBLIC</span>
+            </div>
+            <div class="yorha-panel-body">
+              <!-- Pane 1: Education -->
+              <div class="archive-pane active" id="pane-edu">
+                <div class="timeline-list">
+                  <div class="timeline-item">
+                    <div class="timeline-period">2024 – PRESENT</div>
+                    <div class="timeline-title">Foreign Trade University (FTU)</div>
+                    <div class="timeline-sub">Major: International Economics</div>
+                    <ul class="timeline-bullets">
+                      <li>Pursuing deep expertise in global trade, international business, and economic development.</li>
+                      <li>Active member of the Japanese Club — Foreign Trade University (JPC).</li>
+                    </ul>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-period">2021 – 2024</div>
+                    <div class="timeline-title">Phan Boi Chau High School for Gifted Students</div>
+                    <div class="timeline-sub">Major: English • GPA: 9.4 / 10</div>
+                    <ul class="timeline-bullets">
+                      <li>Received full yearly scholarships for top-performing students across academic years.</li>
+                      <li>Runner-up in the Provincial English Contest.</li>
+                      <li>Head of Logistics Department at Phan Debate Club (PDC).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pane 2: Experience -->
+              <div class="archive-pane" id="pane-exp">
+                <div class="timeline-list">
+                  <div class="timeline-item">
+                    <div class="timeline-period">3+ YEARS EXPERIENCE</div>
+                    <div class="timeline-title">Teaching Assistant &amp; English Educator</div>
+                    <div class="timeline-sub">Language Courses &amp; Private Tutoring</div>
+                    <ul class="timeline-bullets">
+                      <li>Innovative and skillful English instructor with over 3 years of teaching experience across language courses and private one-on-one home tutoring.</li>
+                      <li>Capable across core language disciplines including academic English, literature, and linguistics.</li>
+                    </ul>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-period">2021 – 2022</div>
+                    <div class="timeline-title">Key Tutoring Milestones</div>
+                    <div class="timeline-sub">IELTS &amp; National High School Exam Preparation</div>
+                    <ul class="timeline-bullets">
+                      <li>Successfully tutored a student to achieve <strong>Band 6.5 IELTS</strong> after just 6 months of structured training.</li>
+                      <li>Tutored cousins and uplifted their English scores from <strong>8.0 to 9.6 and 9.4</strong> in the National High School Exam.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pane 3: Certificates & Awards -->
+              <div class="archive-pane" id="pane-certs">
+                <div class="chips-grid">
+                  <div class="chip-card">
+                    <div class="chip-head"><span>LANGUAGE CERT</span><span>+8</span></div>
+                    <div class="chip-name">IELTS Band 7.5</div>
+                    <div class="chip-desc">Demonstrated advanced command of academic reading, writing, listening, and speaking.</div>
+                  </div>
+                  <div class="chip-card">
+                    <div class="chip-head"><span>OFFICE CERT</span><span>+6</span></div>
+                    <div class="chip-name">MOS 2016 Specialist</div>
+                    <div class="chip-desc">Microsoft Office Specialist certified for Excel, Word, and PowerPoint 2016.</div>
+                  </div>
+                  <div class="chip-card">
+                    <div class="chip-head"><span>HONOR AWARD</span><span>+7</span></div>
+                    <div class="chip-name">Provincial English Contest</div>
+                    <div class="chip-desc">Runner-up laureate representing Phan Boi Chau High School for Gifted Students.</div>
+                  </div>
+                  <div class="chip-card">
+                    <div class="chip-head"><span>SCHOLARSHIP</span><span>+9</span></div>
+                    <div class="chip-name">Full Yearly Scholarships</div>
+                    <div class="chip-desc">Consistently awarded full merit scholarships for top-performing academic standing (GPA 9.4/10).</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pane 4: Skills (Plug-in Chips) -->
+              <div class="archive-pane" id="pane-skills">
+                <div class="chips-grid">
+                  <div class="chip-card">
+                    <div class="chip-head"><span>CHIP [OS-01]</span><span>EQUIPPED</span></div>
+                    <div class="chip-name">Class Management</div>
+                    <div class="chip-desc">Facilitating engaging lessons, guiding diverse learners, and maintaining structured progress.</div>
+                  </div>
+                  <div class="chip-card">
+                    <div class="chip-head"><span>CHIP [OS-02]</span><span>EQUIPPED</span></div>
+                    <div class="chip-name">Creativity</div>
+                    <div class="chip-desc">Designing fresh learning activities, debating logistics, and problem-solving frameworks.</div>
+                  </div>
+                  <div class="chip-card">
+                    <div class="chip-head"><span>CHIP [OS-03]</span><span>EQUIPPED</span></div>
+                    <div class="chip-name">Microsoft Office Suite</div>
+                    <div class="chip-desc">Proficient command of Word, Excel, and PowerPoint for data analysis and presentations.</div>
+                  </div>
+                  <div class="chip-card">
+                    <div class="chip-head"><span>CHIP [OS-04]</span><span>EQUIPPED</span></div>
+                    <div class="chip-name">Teamwork &amp; Logistics</div>
+                    <div class="chip-desc">Cross-functional coordination from debate tournaments, club events, and volunteer teams.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pane 5: Extracurriculars -->
+              <div class="archive-pane" id="pane-extra">
+                <div class="timeline-list">
+                  <div class="timeline-item">
+                    <div class="timeline-period">2024 – 2025 // FTU</div>
+                    <div class="timeline-title">Japanese Club — Foreign Trade University (JPC)</div>
+                    <div class="timeline-sub">Active Member</div>
+                    <ul class="timeline-bullets">
+                      <li>Collaborated on cultural exchange events, club showcases, and unforgettable community memories at FTU.</li>
+                    </ul>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-period">HIGH SCHOOL LEADERSHIP</div>
+                    <div class="timeline-title">Phan Debate Club (PDC)</div>
+                    <div class="timeline-sub">Head of Logistics Department</div>
+                    <ul class="timeline-bullets">
+                      <li>Led event operations, venue coordination, and resource planning for club debate rounds and showcases.</li>
+                    </ul>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-period">COMMUNITY SERVICE</div>
+                    <div class="timeline-title">Nghe An Province Volunteer Projects</div>
+                    <div class="timeline-sub">Volunteer Contributor</div>
+                    <ul class="timeline-bullets">
+                      <li>Participated in multiple grassroots volunteer activities and community initiatives across Nghe An Province.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 04: JPC JOURNEY RECAP (2024 - 2025)
+         ==================================================================== -->
+    <section id="jpc" class="yorha-section game-scene">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-code">SECTOR 04 // MEMORY RECAP UNIT</div>
+          <h2 class="section-title">JPC JOURNEY 2024 – 2025</h2>
+          <div class="section-rule">
+            <span class="rule-line"></span>
+            <span class="rule-dots">▪ ◆ ▪</span>
+          </div>
+        </div>
+
+        <div class="jpc-grid">
+          <article class="jpc-memory-card">
+            <div class="jpc-photo-wrap" data-lightbox="assets/jpc-recap-1.jpg" data-caption="JPC 2024–2025 Recap // Gathering &amp; Friendship Moments">
+              <img src="assets/jpc-recap-1.jpg" alt="JPC 2024-2025 Recap Polaroid Group Photo" />
+              <span class="jpc-photo-stamp">MEMORY 01 // RECAP!</span>
+              <span class="jpc-zoom-hint">[ CLICK TO EXPAND ]</span>
+            </div>
+            <div class="jpc-caption">
+              <h3>Chapter 01: Together Under Open Skies</h3>
+              <p>
+                A vibrant Polaroid snapshot capturing the warmth, laughter, and camaraderie of our Japanese Club (JPC) family at Foreign Trade University during the 2024–2025 term — where every gathering turned into a lifelong memory.
+              </p>
+              <div class="hero-role-tags" style="margin: 0.4rem 0 0;">
+                <span class="yorha-tag">#JPC_FTU</span>
+                <span class="yorha-tag">#RECAP_2024_2025</span>
+                <span class="yorha-tag">#TEAM_SPIRIT</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="jpc-memory-card">
+            <div class="jpc-photo-wrap" data-lightbox="assets/jpc-recap-2.jpg" data-caption="JPC 2024–2025 // Club Room Group Pose (YoRHa Visor Energy!)">
+              <img src="assets/jpc-recap-2.jpg" alt="JPC 2024-2025 Club Room Full Group Photo" />
+              <span class="jpc-photo-stamp">MEMORY 02 // JPC SQUAD</span>
+              <span class="jpc-zoom-hint">[ CLICK TO EXPAND ]</span>
+            </div>
+            <div class="jpc-caption">
+              <h3>Chapter 02: Full Squad, Unstoppable Energy</h3>
+              <p>
+                Our full JPC crew in the club room striking our signature synchronized pose — celebrating teamwork, shared Japanese cultural passion, and the unforgettable energy that defined my first university year at FTU.
+              </p>
+              <div class="hero-role-tags" style="margin: 0.4rem 0 0;">
+                <span class="yorha-tag">#JAPANESE_CLUB</span>
+                <span class="yorha-tag">#FTU_MEMORIES</span>
+                <span class="yorha-tag">#YOUTH_ARCHIVE</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="jpc-story-banner">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #E59D6B; letter-spacing: 0.16em;">POD 042 ARCHIVE NOTE</div>
+            <div style="font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.08em;">JAPANESE CLUB — FOREIGN TRADE UNIVERSITY (2024 – 2025)</div>
+            <p style="font-size: 0.88rem; color: rgba(234, 229, 209, 0.78); margin-top: 0.25rem;">
+              More than an extracurricular activity — JPC was where friendships grew, cultural horizons expanded, and university life truly came alive.
+            </p>
+          </div>
+          <span class="yorha-tag" style="background: transparent; color: #EAE5D1; border-color: rgba(234,229,209,0.4);">2 MEMORY CORES SYNCED</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 05: COMPLETE NieR: Automata ORIGINAL SOUNDTRACK (ALL 46 TRACKS)
+         ==================================================================== -->
+    <section id="soundtrack" class="yorha-section game-scene">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-code">SECTOR 05 // AUDIO ARCHIVE — KEIICHI OKABE &amp; MONACA</div>
+          <h2 class="section-title">NieR: AUTOMATA SOUNDTRACK</h2>
+          <div class="section-rule">
+            <span class="rule-line"></span>
+            <span class="rule-dots">▪ ◆ ▪</span>
+          </div>
+        </div>
+
+        <div class="ost-layout">
+          <!-- Left: Complete 46-Track Interactive Catalog -->
+          <div class="yorha-panel">
+            <div class="yorha-panel-header">
+              <span>COMPLETE 3-DISC TRACKLIST (46 TRACKS)</span>
+              <span id="ost-count-label">46 / 46 SHOWN</span>
+            </div>
+            <div class="yorha-panel-body">
+              <div class="ost-toolbar">
+                <div class="disc-tabs" role="tablist">
+                  <button class="disc-btn active" data-disc="all" type="button">ALL (46)</button>
+                  <button class="disc-btn" data-disc="1" type="button">DISC 1 (15)</button>
+                  <button class="disc-btn" data-disc="2" type="button">DISC 2 (15)</button>
+                  <button class="disc-btn" data-disc="3" type="button">DISC 3 (16)</button>
+                </div>
+                <input type="search" id="ost-search" class="ost-search" placeholder="Filter track title..." aria-label="Filter NieR Automata tracks" />
+              </div>
+
+              <div class="tracklist-scroll" id="ost-tracklist" aria-label="NieR Automata Soundtrack Tracklist">
+                <!-- Populated dynamically by js/soundtrack.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Dual Audio Engine (Built-In Pod 042 Synth + Official Spotify Full Album) -->
+          <div class="ost-deck">
+            <div class="yorha-panel">
+              <div class="yorha-panel-header">
+                <span>POD 042 AUDIO SYNTH // OFFLINE &amp; 8-BIT HACKING MODE</span>
+                <span id="synth-status-badge">READY</span>
+              </div>
+              <div class="yorha-panel-body">
+                <div class="synth-visualizer-wrap">
+                  <div class="now-playing-label">NOW SELECTED // CLICK ANY TRACK TO PLAY</div>
+                  <div class="now-playing-title" id="ost-now-playing">02. City Ruins - Rays of Light</div>
+                  <canvas id="ost-visualizer" width="420" height="82"></canvas>
+
+                  <div class="synth-controls">
+                    <div class="synth-btn-group">
+                      <button class="mini-btn" id="ost-prev-btn" type="button" title="Previous Track">⏮</button>
+                      <button class="mini-btn" id="ost-play-btn" type="button" title="Play / Pause Synth">▶ PLAY SYNTH</button>
+                      <button class="mini-btn" id="ost-next-btn" type="button" title="Next Track">⏭</button>
+                      <button class="mini-btn" id="ost-shuffle-btn" type="button" title="Shuffle Track">🔀</button>
+                    </div>
+
+                    <select id="synth-voice-mode" class="synth-mode-select" aria-label="Synthesizer Sound Mode">
+                      <option value="musicbox">Music Box / Ethereal</option>
+                      <option value="hacking">8-Bit Hacking Mode</option>
+                      <option value="ambient">Ambient Pad</option>
+                    </select>
+
+                    <div class="volume-wrap">
+                      <span>VOL</span>
+                      <input type="range" id="ost-volume" min="0" max="1" step="0.05" value="0.45" aria-label="Synth Volume" />
+                    </div>
+                  </div>
+                </div>
+
+                <div style="margin-top: 0.85rem; display: flex; gap: 0.55rem; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+                  <label class="yorha-btn small" style="cursor: pointer;">
+                    Load Local MP3/FLAC
+                    <input type="file" id="local-audio-input" accept="audio/*" multiple hidden />
+                  </label>
+                  <a class="yorha-btn small" href="https://open.spotify.com/album/6Nws2NAPuxaHzB7MfD1lhg" target="_blank" rel="noopener noreferrer">
+                    Open Full OST on Spotify ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Official Spotify Embed (All 46 Official Studio Recordings!) -->
+            <div class="yorha-panel spotify-embed-box">
+              <div class="yorha-panel-header">
+                <span>OFFICIAL STUDIO ALBUM STREAM (SPOTIFY EMBED)</span>
+                <span>46 TRACKS</span>
+              </div>
+              <iframe
+                title="NieR:Automata Original Soundtrack Official Spotify Player"
+                src="https://open.spotify.com/embed/album/6Nws2NAPuxaHzB7MfD1lhg?utm_source=generator&amp;theme=0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 06: ENTERTAINMENT ARCADE (FLAPPY/DINO, STARDEW FARM, CS2 GACHA)
+         ==================================================================== -->
+    <section id="arcade" class="yorha-section game-scene">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-code">SECTOR 06 // RECREATION &amp; SIMULATION TERMINAL</div>
+          <h2 class="section-title">BOREDOM RELIEF ARCADE</h2>
+          <div class="section-rule">
+            <span class="rule-line"></span>
+            <span class="rule-dots">▪ ◆ ▪</span>
+          </div>
+        </div>
+
+        <div class="arcade-tabs" role="tablist">
+          <button class="arcade-tab-btn active" data-game="runner" type="button">
+            01 // POD FLIGHT &amp; DINO RUNNER
+            <span>Flappy Bird + Google Dino Arcade</span>
+          </button>
+          <button class="arcade-tab-btn" data-game="farm" type="button">
+            02 // PASCAL'S VALLEY FARM
+            <span>Stardew-Style Farming &amp; Global Trade Sim</span>
+          </button>
+          <button class="arcade-tab-btn" data-game="cs2" type="button">
+            03 // CS2 CASE GACHA SIMULATOR
+            <span>Authentic Roulette Spinner &amp; Skin Vault</span>
+          </button>
+        </div>
+
+        <!-- GAME 1: FLAPPY POD + YORHA DINO RUNNER -->
+        <div class="arcade-pane active" id="game-pane-runner">
+          <div class="yorha-panel">
+            <div class="yorha-panel-header">
+              <span>SIMULATION 01 // ARCADE REFLEX MODULE</span>
+              <span id="runner-mode-label">MODE: FLAPPY POD</span>
+            </div>
+            <div class="yorha-panel-body">
+              <div class="runner-header-bar">
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <button class="yorha-btn small primary" id="mode-flappy-btn" type="button">Flappy Pod (Flappy Bird)</button>
+                  <button class="yorha-btn small" id="mode-dino-btn" type="button">YoRHa Runner (Chrome Dino)</button>
+                </div>
+                <div style="display: flex; gap: 0.65rem; align-items: center;">
+                  <button class="yorha-btn small" id="arcade-start-btn" type="button">Start / Restart</button>
+                </div>
+              </div>
+
+              <div class="game-canvas-shell">
+                <canvas id="arcade-canvas" width="860" height="380"></canvas>
+              </div>
+              <div class="canvas-hud-bar">
+                <span>CONTROLS: <strong>SPACE / UP ARROW / CLICK</strong> to Flap or Jump (<strong>DOWN</strong> to Duck in Dino Mode)</span>
+                <span>SCORE: <strong id="arcade-score">0</strong> &nbsp;|&nbsp; BEST: <strong id="arcade-best">0</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 2: PASCAL'S VALLEY — STARDEW-STYLE FARMING & ECONOMICS SIM -->
+        <div class="arcade-pane" id="game-pane-farm">
+          <div class="yorha-panel">
+            <div class="yorha-panel-header">
+              <span>SIMULATION 02 // PASCAL'S VALLEY FARM &amp; TRADE MARKET</span>
+              <span>WASD / ARROWS OR CLICK TILES</span>
+            </div>
+            <div class="yorha-panel-body">
+              <div class="farm-topbar">
+                <div class="farm-stats-pills">
+                  <span class="farm-pill">DAY: <strong id="farm-day">1</strong></span>
+                  <span class="farm-pill">WEATHER: <strong id="farm-weather">☀ SUNNY</strong></span>
+                  <span class="farm-pill">GOLD: <strong id="farm-gold">150 G</strong></span>
+                  <span class="farm-pill">ENERGY: <strong id="farm-energy">30 / 30</strong></span>
+                </div>
+                <button class="yorha-btn small primary" id="farm-sleep-btn" type="button">🌙 Sleep (Next Day)</button>
+              </div>
+
+              <div class="farm-layout">
+                <div>
+                  <canvas id="farm-canvas" width="600" height="400"></canvas>
+                  <div class="farm-tools-bar" id="farm-tools-bar">
+                    <button class="farm-tool-btn active" data-tool="hoe" type="button">⛏ Hoe (Till)</button>
+                    <button class="farm-tool-btn" data-tool="water" type="button">💧 Water Can</button>
+                    <button class="farm-tool-btn" data-tool="seed_wheat" type="button">🌾 Wheat (<span id="inv-seed-wheat">5</span>)</button>
+                    <button class="farm-tool-btn" data-tool="seed_radish" type="button">🥕 Radish (<span id="inv-seed-radish">2</span>)</button>
+                    <button class="farm-tool-btn" data-tool="seed_lunar" type="button">🌸 Lunar Tear (<span id="inv-seed-lunar">1</span>)</button>
+                    <button class="farm-tool-btn" data-tool="harvest" type="button">🧺 Harvest</button>
+                  </div>
+                </div>
+
+                <div class="farm-market-box">
+                  <div style="font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; border-bottom: 1px solid var(--border-main); padding-bottom: 0.4rem;">
+                    GLOBAL TRADE EXCHANGE (DAILY PRICES)
+                  </div>
+
+                  <div id="farm-market-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <!-- Populated dynamically by js/games.js -->
+                  </div>
+
+                  <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-secondary);">
+                    HOW TO PLAY: 1) Till grass with Hoe → 2) Plant Seeds → 3) Water every day → 4) Click Sleep to advance days &amp; grow crops → 5) Harvest &amp; sell when market demand peaks!
+                  </div>
+
+                  <div class="farm-log" id="farm-log">
+                    &gt; Welcome to Pascal's Valley! Click any soil tile or walk with WASD to farm.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 3: CS2 CASE GACHA OPENING SYSTEM -->
+        <div class="arcade-pane" id="game-pane-cs2">
+          <div class="cs2-shell">
+            <div class="cs2-topbar">
+              <div class="cs2-case-selector" id="cs2-case-selector">
+                <button class="cs2-case-pill active" data-case="yorha" type="button">YoRHa Tactical Case ($2.50)</button>
+                <button class="cs2-case-pill" data-case="kilowatt" type="button">Kilowatt Case ($2.50)</button>
+                <button class="cs2-case-pill" data-case="revolution" type="button">Revolution Case ($2.50)</button>
+                <button class="cs2-case-pill" data-case="bravo" type="button">Operation Bravo Case ($5.00)</button>
+              </div>
+              <div class="cs2-balance-bar">
+                <span>BALANCE: <span class="cs2-money" id="cs2-balance">$250.00</span></span>
+                <span>OPENED: <strong id="cs2-opened-count">0</strong></span>
+                <button class="mini-btn" id="cs2-topup-btn" type="button">+ $100 Funds</button>
+              </div>
+            </div>
+
+            <div class="cs2-odds-strip">
+              <span><i class="cs2-odd-dot" style="background: var(--cs-blue);"></i>Mil-Spec 79.92%</span>
+              <span><i class="cs2-odd-dot" style="background: var(--cs-purple);"></i>Restricted 15.98%</span>
+              <span><i class="cs2-odd-dot" style="background: var(--cs-pink);"></i>Classified 3.20%</span>
+              <span><i class="cs2-odd-dot" style="background: var(--cs-red);"></i>Covert 0.64%</span>
+              <span><i class="cs2-odd-dot" style="background: var(--cs-gold);"></i>★ Exceedingly Rare 0.26%</span>
+            </div>
+
+            <!-- Roulette Viewport -->
+            <div class="cs2-roulette-stage" id="cs2-roulette-stage">
+              <div class="cs2-center-needle"></div>
+              <div class="cs2-roulette-track" id="cs2-roulette-track">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="cs2-controls-row">
+              <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                <button class="cs2-open-btn" id="cs2-open-btn" type="button">🔑 UNLOCK CONTAINER</button>
+                <button class="mini-btn" id="cs2-quick-btn" type="button" style="padding: 0.65rem 1rem;">⚡ Quick Open</button>
+                <button class="mini-btn" id="cs2-sell-all-btn" type="button" style="padding: 0.65rem 1rem;">💰 Sell All Vault</button>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.78rem; color: #B8B4A4;">
+                VAULT VALUE: <strong id="cs2-vault-value" style="color: #E4AE39;">$0.00</strong>
+              </div>
+            </div>
+
+            <div class="cs2-result-banner" id="cs2-result-banner">
+              <div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: #9DA3B4;">LAST UNBOXED ITEM</div>
+                <div id="cs2-last-item" style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700;">Ready to unlock a CS2 Case! Click "Unlock Container" above.</div>
+              </div>
+              <div id="cs2-last-meta" style="font-family: var(--font-mono); font-size: 0.78rem; text-align: right; color: #D8D4C5;"></div>
+            </div>
+
+            <div style="font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.14em; margin-bottom: 0.6rem; color: #B8B4A4;">
+              YOUR SKIN INVENTORY VAULT (<span id="cs2-inv-count">0</span> ITEMS)
+            </div>
+            <div class="cs2-inv-grid" id="cs2-inv-grid">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 07: QUOTES & VISITOR MESSAGES (Ending [E] Network Style)
+         ==================================================================== -->
+    <section id="messages" class="yorha-section game-scene">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-code">SECTOR 07 // ENDING [E] NETWORK TRANSMISSIONS</div>
+          <h2 class="section-title">MESSAGES &amp; QUOTES</h2>
+          <div class="section-rule">
+            <span class="rule-line"></span>
+            <span class="rule-dots">▪ ◆ ▪</span>
+          </div>
+        </div>
+
+        <div class="quotes-grid">
+          <blockquote class="quote-card">
+            <p class="quote-text">
+              "A future is not given to you. It is something you must take for yourself — through curiosity, discipline, and kindness to everyone you meet along the road."
+            </p>
+            <div class="quote-author">// POD 042 &amp; HUY'S NOTE TO VISITORS</div>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p class="quote-text">
+              "Global trade isn't just numbers on a ledger — it's how people, ideas, and cultures connect across borders. Never stop exploring the world with an open mind."
+            </p>
+            <div class="quote-author">// NGUYEN VO HUY — FTU INT'L ECONOMICS</div>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p class="quote-text">
+              "Everything that lives is designed to end. Yet every memory we make — every late-night study session, every JPC laugh, every small victory — makes the journey priceless."
+            </p>
+            <div class="quote-author">// INSPIRED BY NieR: AUTOMATA [2B]</div>
+          </blockquote>
+        </div>
+
+        <div class="message-board-grid">
+          <div class="yorha-panel">
+            <div class="yorha-panel-header">
+              <span>TRANSMIT ENCOURAGEMENT SIGNAL</span>
+              <span>NETWORK: OPEN</span>
+            </div>
+            <div class="yorha-panel-body">
+              <form id="visitor-msg-form" class="msg-form">
+                <input type="text" id="visitor-name" class="yorha-input" placeholder="Your Callsign / Name (e.g., Unit 9S, FTU Friend)" maxlength="36" required />
+                <textarea id="visitor-text" class="yorha-textarea" placeholder="Leave a message, quote, or wish for Huy and future visitors..." maxlength="240" required></textarea>
+
+                <div class="preset-chips" aria-label="Quick NieR Ending E message presets">
+                  <button type="button" class="preset-chip" data-preset="Don't give up! You've got this!">"Don't give up!"</button>
+                  <button type="button" class="preset-chip" data-preset="May your journey in International Economics take you across the world!">"Global journey!"</button>
+                  <button type="button" class="preset-chip" data-preset="Glory to Mankind! Amazing portfolio, Huy!">"Glory to Mankind!"</button>
+                </div>
+
+                <button type="submit" class="yorha-btn primary">Transmit Message</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="yorha-panel">
+            <div class="yorha-panel-header">
+              <span>RECEIVED SIGNALS FROM VISITORS</span>
+              <span id="msg-count-badge">3 SIGNALS</span>
+            </div>
+            <div class="yorha-panel-body">
+              <div class="msg-feed" id="visitor-msg-feed">
+                <!-- Populated dynamically from defaults + localStorage -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </main>
+
+    <!-- ======================================================================
+         IN-GAME SECTOR NAVIGATOR & FOOTER
+         ====================================================================== -->
+    <footer class="yorha-footer">
+      <div class="container">
+        <div class="scene-nav-footer" style="margin-top: 0; border-top: none; padding-top: 0; margin-bottom: 1.25rem;">
+          <button class="yorha-btn small" id="prev-scene-btn" type="button">◀ Prev Sector</button>
+          <button class="yorha-btn small primary" id="replay-intro-btn" type="button">Title Screen [ESC]</button>
+          <button class="yorha-btn small" id="next-scene-btn" type="button">Next Sector ▶</button>
+        </div>
+        <div class="footer-inner" style="border-top: 1px dashed var(--border-soft); padding-top: 1rem;">
+          <div>
+            <strong>GLORY TO MANKIND</strong> // NGUYEN VO HUY • INTERNATIONAL ECONOMICS (FTU)
+          </div>
+          <div style="opacity: 0.72;">
+            [ ← / → ] SWITCH SECTOR &nbsp;•&nbsp; [ ESC ] TITLE MENU
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       STICKY MINI AUDIO PLAYER BAR
+       ====================================================================== -->
+  <div class="mini-player-bar" role="region" aria-label="Soundtrack Mini Player">
+    <div class="mini-player-inner">
+      <div class="mini-track-info">
+        <span class="mini-eq-dot" id="mini-eq-dot"></span>
+        <span class="mini-track-name" id="mini-track-name">POD 042 SYNTH // 02. City Ruins - Rays of Light</span>
+      </div>
+      <div class="mini-controls">
+        <button class="mini-btn" id="mini-prev-btn" type="button">⏮</button>
+        <button class="mini-btn" id="mini-play-btn" type="button">▶ PLAY</button>
+        <button class="mini-btn" id="mini-next-btn" type="button">⏭</button>
+        <button class="mini-btn" type="button" data-open-scene="soundtrack">ALL 46 TRACKS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODALS: JPC IMAGE LIGHTBOX & FOCUS TIMER / STOPWATCH
+       ====================================================================== -->
+  <div class="yorha-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+    <div class="modal-card">
+      <div class="yorha-panel-header">
+        <span id="lightbox-caption">MEMORY PREVIEW</span>
+        <button class="mini-btn" id="lightbox-close" type="button">CLOSE [ESC]</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Expanded JPC Recap Memory" />
+    </div>
+  </div>
+
+  <div class="yorha-modal" id="timer-modal" role="dialog" aria-modal="true" aria-label="Chronometer and Focus Timer">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="yorha-panel-header">
+        <span>YoRHa CHRONOMETER // TIMER &amp; DATE</span>
+        <button class="mini-btn" id="timer-modal-close" type="button">CLOSE</button>
+      </div>
+      <div class="yorha-panel-body" style="display: flex; flex-direction: column; gap: 1rem;">
+        <div style="text-align: center; padding: 1rem; background: var(--bg-dark); color: var(--ink-light); font-family: var(--font-mono);">
+          <div id="modal-full-date" style="font-size: 0.78rem; color: #E59D6B; letter-spacing: 0.14em;">TUESDAY, DECEMBER 01, 2026</div>
+          <div id="modal-full-time" style="font-size: 2.3rem; letter-spacing: 0.12em; margin-top: 0.25rem;">00:00:00</div>
+        </div>
+
+        <div style="border-top: 1px dashed var(--border-soft); padding-top: 0.9rem;">
+          <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-secondary); margin-bottom: 0.45rem;">STUDY / POMODORO COUNTDOWN TIMER</div>
+          <div id="focus-timer-display" style="font-family: var(--font-mono); font-size: 2rem; text-align: center; padding: 0.5rem; background: var(--bg-main); border: 1px solid var(--border-main); margin-bottom: 0.75rem;">25:00</div>
+          <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+            <button class="yorha-btn small primary" id="focus-start-btn" type="button">Start</button>
+            <button class="yorha-btn small" id="focus-pause-btn" type="button">Pause</button>
+            <button class="yorha-btn small" id="focus-reset-btn" type="button">Reset 25m</button>
+            <button class="yorha-btn small" id="focus-5m-btn" type="button">Break 5m</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="yorha-toast" id="yorha-toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/soundtrack.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
